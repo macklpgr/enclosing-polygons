@@ -1,0 +1,18 @@
+q= 3   0.2708333333   certified width < 1e-12
+q= 4   0.2500000000   certified width < 1e-12
+q= 5   0.1733407198   certified width < 1e-12
+q= 6   0.1932870370   certified width < 1e-12
+q= 7   0.1584400866   certified width < 1e-12
+q= 8   0.1730752468   certified width < 1e-12
+q= 9   0.1532320368   certified width < 1e-12
+q=10   0.1635929412   certified width < 1e-12
+Taylor endpoint bounds and parity comparison constants verified exactly.
+Four-direction prism integral agrees to 1e-11 for orders 3 to 20.
+Fourth-order remainder checked numerically for orders 6 to 1000.
+Figure data reproduced.
+Absolute moment and cyclic decomposition verified.
+Triangle envelopes and product derivative verified.
+Odd and even angle sums verified.
+Exact values for q = 3, 4, 5, 6, 8 verified.
+Disk contact Jacobians, acute angular integral and disk law verified.
+Rectangle formula verified.

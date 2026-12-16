@@ -1,0 +1,35 @@
+\input{data.tex}
+\newcommand{\scatter}[2]{%
+  \draw[black,line width=.8pt] plot[mark=*,mark size=1.55pt] coordinates {#1};
+  \draw[slate,line width=.8pt,dash pattern=on 4pt off 2pt]
+    plot[mark=square*,mark size=1.55pt,mark options={solid,fill=white}] coordinates {#2};}
+\newcommand{\ticks}[1]{%
+  \foreach \j in {3,6,10,14,18,20}{\node[below,text=slate] at (\j,#1) {\j};}}
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{scope}[x=9.45pt,y=610pt]
+\node[anchor=west,font=\small] at (2.7,.296) {$p_q$};
+\foreach \a in {.20,.25}{
+  \draw[slate!20] (3,\a)--(20,\a);
+  \node[left,text=slate] at (3,\a) {\a};}
+\draw[slate,densely dotted,line width=.48pt] (3,.146304)--(20,.146304);
+\node[left,text=slate] at (3,.146304) {$L$};
+\scatter{\rawodd}{\raweven}
+\ticks{.139}
+\end{scope}
+\begin{scope}[shift={(221pt,62pt)},x=9.45pt,y=55pt]
+\node[anchor=west,font=\small] at (2.7,2.16) {$q^2(p_q-L)$};
+\foreach \a/\b in {1.81465/1.815,.48132/.481}{
+  \draw[slate,densely dotted,line width=.48pt] (3,\a)--(20,\a);
+  \node[left,text=slate] at (3,\a) {\b};}
+\scatter{\scaledodd}{\scaledeven}
+\node[below,text=charcoal] at (12,1.66) {even};
+\node[above,text=charcoal] at (12,.62) {odd};
+\ticks{.415}
+\end{scope}
+\end{tikzpicture}
+\par\smallskip
+\parbox{\textwidth}{\small\textsc{Figure 1.} Values from \eqref{eq:sum} for odd $q$
+(circles) and even $q$ (squares). Scaling the excess over $L$ by $q^2$
+separates the two limits by exactly $4/3$.}
+\end{center}

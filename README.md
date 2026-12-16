@@ -1,0 +1,36 @@
+# Smallest enclosing copies of triangles and regular polygons
+
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Check output](checks/expected.txt)
+
+Draw n independent uniform points in a convex polygon K. A smallest similar copy covering them may turn slightly and stick out. Let Pₙ(K) be the probability that some minimiser fits inside K and p(K) its limit as n grows.
+
+The starting point is [Vamshi Jandhyala’s preprint](https://hexagonmath.org/2612.02586v1). It establishes existence and gives integral formulas. The new paper starts at those formulas. It treats translations, rotations and positive uniform dilations. The event asks whether **some** minimum-scale copy fits.
+
+## Results
+
+- **Triangles.** The exact range is [13/48, 25/72). Only the equilateral triangle attains the minimum. Normalised squared side lengths lie on a disk. On each circle about its centre, the two isosceles shapes give the sharp lower and upper bounds in Proposition 3.
+- **Regular polygons.** Equation (5) is a sum of ⌊(q−1)/2⌋ cotangent terms. With n tending to infinity first, the probabilities decrease separately through odd and even q, with every odd value from five onwards smaller than its two even neighbours. The common limit is L = 17/192 + (log 2)/12 ≈ 0.1463039317. Equation (8) bounds the error after the cubic term by 6/q⁴ for q ≥ 6.
+- **Order of limits.** Sending q to infinity first gives the disk probability n/(2n−1), hence 1/2 as n grows. The limit is also 1/2 whenever n and q both grow with n = o(q²). Theorem 7 proves this using a uniform estimate for any planar convex body between two concentric disks of radii 1−ε and 1. For 0 < x = nε ≤ 1 the error relative to the disk probability is O(√ε + x(1 + log(1/x))).
+- **All convex polygons.** If the vertices have coordinates in a real subfield, p(K) belongs to that same field. In particular rational vertices give a rational answer.
+- **Rectangles.** At short-to-long ratio z, the limiting probability is 1/4 − (1−z²)²/12. It increases strictly from the limiting value 1/6 to the square’s 1/4. Jandhyala’s Table 2 already gives 13/64 for the 2 by 1 rectangle.
+
+The triangle result proves Conjecture 4 of the source. The finite sum and its limit answer the regular polygon questions in Section 9. Jandhyala anticipated the difference between the iterated limits in Section 6. The disk calculation follows [abacaba’s answer on Mathematics Stack Exchange](https://math.stackexchange.com/a/4802849), with the angular integral evaluated in full here. The paper leaves open the joint behaviour when n is comparable to or grows faster than q². It does not establish a general limit for fixed smooth bodies or higher dimensions.
+
+## Reproduce
+
+Use Python 3.10+, SymPy, a POSIX shell and pdfLaTeX with TikZ and the packages in [the preamble](paper/main.tex). Tested with CPython 3.10.9, SymPy 1.11.1 and TeX Live 2026. From this directory run
+
+    shasum -a 256 -c SHA256SUMS
+    sh scripts/check.sh
+    sh scripts/build.sh
+
+The check script compares both programs with [the recorded output](checks/expected.txt).
+
+- [verify.py](checks/verify.py) uses only the Python standard library. Rational intervals from Machin’s identity, alternating Taylor bounds and the series for log 2 certify the small cases and numerical inequalities on page 7. A separate floating-point evaluation sums the four-direction contributions in (4) using the antiderivative in Section 7 of Jandhyala’s paper. It checks (5) for q = 3 through 20 without using the triple or angle sums. The program also tests (8) numerically to q = 1000 and checks the [figure data](paper/data.tex). To regenerate that file run `python3 checks/verify.py --figure`.
+- [algebra.py](checks/algebra.py) checks the absolute moment, the sharp triangle bounds, the angle sums, the endpoint derivative in Lemma 6, five small regular polygons, the disk contact Jacobians and integrals, and the rectangle calculation.
+
+The proofs start from the cited results. The numerical and symbolic checks supplement the arguments for the infinite comparisons, the uniform error bound and the field theorem. The build script uses a temporary directory and replaces only the PDF. Other TeX versions may produce different bytes.
+
+## Status
+
+This is a primarily AI-generated preprint prepared for Mack Grenfell. AI systems contributed to mathematical derivation, writing, code, and checking. The author reports human checks of earlier work. The added arguments, including the joint limit, have received AI checks only. This paper has not been peer reviewed. No priority claim is made.
