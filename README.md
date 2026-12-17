@@ -31,9 +31,17 @@ The check script compares both programs with [the recorded output](checks/expect
 
 The proofs start from the cited results. The numerical and symbolic checks supplement the arguments for the infinite comparisons, the uniform error bound and the field theorem. The build script uses a temporary directory and replaces only the PDF. Other TeX versions may produce different bytes.
 
+## Further checks
+
+[The Lean supplement](lean/README.md) proves the range and unique minimum from the piecewise formula for the triangle probability. The probability calculation and the regular-polygon limit remain written proofs.
+
+[A second calculation of the limit](checks/limit.md) integrates over continuous directions directly. To compare both answers, run `python3 -B checks/independent.py` with NumPy, SymPy and mpmath. It checks 30,385 triangle shapes using rational arithmetic, integrates the four heights numerically for 14 polygon orders and evaluates the limiting integral by quadrature. The two numerical checks are approximate.
+
+For the case where the number of points grows like the square of the number of sides, see [When does a regular polygon behave like a disk?](https://github.com/macklpgr/polygon-disk-transition).
+
 ## Status
 
-This is a primarily AI-generated preprint prepared for Mack Grenfell. AI systems contributed to mathematical derivation, writing, code, and checking. Mack Grenfell reports human checks of earlier work. The added arguments, including the joint limit, have received AI checks only. This paper has not been peer reviewed. No priority claim is made.
+This is a primarily AI-generated preprint prepared for Mack Grenfell. AI systems contributed to mathematical derivation, writing, code, and checking. Mack Grenfell reports human checks of earlier work. The later arguments and these additional checks are AI-generated and have received AI checks only. This paper has not been peer reviewed. No priority claim is made.
 
 ## Citation
 
