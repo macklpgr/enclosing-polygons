@@ -17,3 +17,13 @@ source_file="$PWD/lean/Triangle.lean"
 ~~~
 
 The last two commands in the file report the axiom dependencies. Both results use only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Ellipse geometry
+
+[Ellipse.lean](Ellipse.lean) checks three steps in [the ellipse calculation](../notes/ellipses.pdf).
+
+* **harmonic** proves that the modulus of the weighted second harmonic equals the length of the sum of the three unit directions when the weights sum to one and balance the directions.
+* **same_roots** shows that two triples of unit complex numbers with product one and the same sum have the same possible entries. The statement tests the first entry of the second triple. The others follow by permutation.
+* **enclosure** proves that the sum has norm strictly below one exactly when the three signed planar minors are positive, for a positively oriented triple.
+
+The change of variables, the count of six preimages, the volume calculation, the limiting probabilities and the nearly circular regime remain written arguments. The geometric lemmas use only the three standard axioms listed above. To check their statements and dependencies use the same replay command with *Ellipse.lean* in place of *Triangle.lean*.

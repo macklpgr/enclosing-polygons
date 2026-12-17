@@ -6,7 +6,15 @@ Draw n independent uniform points in a convex polygon K. A smallest similar copy
 
 The starting point is [Vamshi Jandhyala’s preprint](https://hexagonmath.org/2612.02586v1). It establishes existence and gives integral formulas. The new paper starts at those formulas. It treats translations, rotations and positive uniform dilations. The event asks whether **some** minimum-scale copy fits.
 
-## Results
+## New notes · 17 December 2026
+
+[Enclosing ellipses and the disk limit](notes/ellipses.pdf) gives the same limiting probability for every fixed noncircular ellipse, $2/(\pi\sqrt3)\approx0.36755$. When the axis ratio instead tends to one as $e^{2b/n}$, the limiting probability starts at $1/2+2b/3+o(b)$ as $b$ increases from zero. The note also treats convex bodies with real analytic boundary in every dimension $d\ge2$.
+
+[When parallel sides cease to be parallel](notes/parallel.pdf) gives the exact jump when parallel pairs are broken. For quadrilaterals with no parallel sides approaching a square, the large-sample limit tends to $1/6$. For the square itself it is $1/4$.
+
+These are separate AI-generated supplements. [Proofs, checks and scope](notes/README.md) · [Updates to the joint-growth paper](https://github.com/macklpgr/polygon-disk-transition/tree/main/notes)
+
+## Results in the original paper
 
 - **Triangles.** The exact range is [13/48, 25/72). Only the equilateral triangle attains the minimum. Normalised squared side lengths lie on a disk. On each circle about its centre, the two isosceles shapes give the sharp lower and upper bounds in Proposition 3.
 - **Regular polygons.** Equation (5) is a sum of ⌊(q−1)/2⌋ cotangent terms. With n tending to infinity first, the probabilities decrease separately through odd and even q, with every odd value from five onwards smaller than its two even neighbours. The common limit is L = 17/192 + (log 2)/12 ≈ 0.1463039317. Equation (8) bounds the error after the cubic term by 6/q⁴ for q ≥ 6.

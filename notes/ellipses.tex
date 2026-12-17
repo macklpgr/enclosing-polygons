@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{gray}{.16}
+\definecolor{slate}{gray}{.32}
+\hypersetup{pdftitle={Enclosing ellipses and the disk limit},pdfauthor={Mack Grenfell (contributor)},
+ pdfsubject={AI-generated research supplement, 17 December 2026},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Enclosing ellipses and the disk limit}
+\fancyhead[R]{\color{slate}\small\thepage}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{charcoal}}}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\begin{document}
+\thispagestyle{plain}
+\begingroup\centering
+{\fontsize{23}{27}\selectfont\bfseries\color{charcoal}Enclosing ellipses and the disk limit\par}
+\vspace{6pt}
+{\large Mack Grenfell\par}
+{\small Supplementary note\enspace$\cdot$\enspace17 December 2026\par}
+\endgroup
+\vspace{7pt}
+Choose $n$ independent uniform points in a convex body $K$. Among the copies of $K$ containing the sample, minimise the scale, allowing rotations and translations. Write $P_n(K)$ for the chance that at least one minimiser lies inside $K$.
+
+\textbf{Theorem 1.} For every fixed planar ellipse $E$ with unequal axes,
+\[
+\lim_{n\to\infty} P_n(E)=\frac{2}{\pi\sqrt{3}}=0.3675525969\ldots .
+\]
+For a circle the limit is $1/2$. Thus even an arbitrarily small fixed departure from circularity changes the answer by the same amount. In any dimension the limiting probability for an ellipsoid depends only on the multiplicities of its axis lengths.
+
+The reason is local. Moving a circle by a small rotation does nothing. For an ellipse that motion introduces a second angular harmonic. Its amplitude can be absorbed into the units of rotation. Theorem 3 shows that if the axes approach equality at the right speed the limiting probability can exceed $1/2$, even for fine polygonal approximations.
+
+\section*{A formula in any dimension}
+
+\href{https://hexagonmath.org/pdf/2612.02586v1\#page=14}{Jandhyala, \S9} asks about smooth bodies and higher dimensions. The next theorem handles real analytic boundaries, including bodies with continuous rotational symmetries. We follow the Poisson approach of \href{https://hexagonmath.org/pdf/2612.02586v1\#page=9}{Jandhyala, \S\S3--4}. \href{https://arxiv.org/abs/2202.07887v3}{Kabluchko, Marynych and Molchanov, Theorem 4.1 and Corollary 4.3} give the underlying feasible-region limit for families of affine maps. We give the coupling here to control all optimisers and the containment test. For balls see also \href{https://arxiv.org/abs/2611.23402v1}{Henze, Theorem 5.5}.
+
+Let $K\subset\mathbb R^d$, $d\ge2$, be a compact convex body with nonempty interior and $C^2$ boundary. Place its centroid at zero. Use proper rotations. In the skew matrices take any linear complement $W$ to
+\[
+\mathfrak h=\{\Omega:\exp(t\Omega)K=K\ \text{for all real }t\}.
+\]
+Use linear coordinates on $Y=\mathbb R^d\times W$, of dimension $m$. For $x\in\partial K$ write $\nu$ for the outward unit normal and $h=x\cdot\nu>0$. Define a probability measure and a row vector by
+\[
+d\mu(x)=\frac{h\,dS(x)}{d\,|K|},\qquad
+g(x)y=\frac{\nu\cdot(v+\Omega x)}{h},\qquad y=(v,\Omega).
+\]
+Here $dS$ denotes surface area. Put $b(y)=\max_{x\in\partial K} g(x)y$ and $B=\{y:b(y)\le1\}$.
+
+\textbf{Theorem 2.} Suppose $\mu\{x:g(x)y=0\}=0$ for every nonzero $y\in Y$. This holds in particular for real analytic boundaries. For $m+1$ independent draws from $\mu$, put $g_i=g(x_i)$ and let $U$ mean that zero lies in the interior of their convex hull in $\mathbb R^m$. Then
+\[
+p(K)=\lim_{n\to\infty}P_n(K)
+=\frac{|B|}{m+1}\,\mathbb E\left[
+  |\det[(1,g_i)]_{i=1}^{m+1}|\,\mathbf{1}_U\right].
+\tag{1}
+\]
+The volume and determinant transform reciprocally under a change of coordinates. The hypothesis on $g$ matters. For example, normals on a circular arc pass through the same centre, so the corresponding rotation about that centre can have zero normal speed on a set of positive measure.
+
+\subsection*{Symmetries and localisation}
+
+The divergence theorem gives $\int d\mu=1$ and $\int g\,d\mu=0$, since the field $v+\Omega x$ has zero divergence. If it is tangent everywhere, its flow preserves the boundary, by uniqueness of solutions of the differential equation restricted to the boundary. These rigid motions then preserve the convex body and fix its centroid. Differentiation at zero gives $v=0$, and $\Omega\in\mathfrak h$ hence vanishes in $W$. Thus for a nonzero $y$ the function $g(x)y$ is nontrivial. On a connected real analytic boundary its zero set has surface measure zero by the \href{https://arxiv.org/abs/1512.07276}{real analytic zero-set theorem} in local charts.
+
+In particular the slopes have both signs on each nonzero $y$. By compactness $b(y)\ge c|y|$ for some $c>0$. Almost surely a finite initial set of independent marks already has $\min_i g_i y\le-c'|y|$ for all $y$, for a random $c'>0$, by density and a finite cover of the unit sphere. Independent sets of at most $m$ slopes are linearly independent almost surely by successive conditioning and the hypothesis.
+
+Use the gauge $\rho(x)=\inf\{r>0:x\in rK\}$. It is globally Lipschitz by subadditivity and the inball property. It is $C^2$ near the boundary by transversality of radial lines, with $\nabla\rho(x)=\nu/h$ there on $\partial K$. Let $T_i$ be successive arrivals at rate one and $x_i$ independent marks with law $\mu$. Take
+\[
+X_{ni}=(1-z_{ni}/n)x_i,\qquad
+z_{ni}=n\left[1-(1-T_i/T_{n+1})^{1/d}\right],\qquad i\le n.
+\]
+These are the sample in increasing order of depth. Radial integration gives independent marks of law $\mu$ and uniform $d$th powers of radii. Conditional on $T_{n+1}$ the arrival fractions are uniform order statistics. For each fixed $i$, $z_{ni}\to z_i=T_i/d$ almost surely. These limiting depths have rate $d$.
+
+A minimum exists by compactness for a sample of positive diameter, since the original body is feasible and centres for scales at most one are bounded. Every sequence of enclosing copies with scales at most one tends to $K$ as sets. Indeed every subsequential limit contains all $x_i$, hence contains $K$, and equality follows by volume. Consequently the scales tend to one, translations tend to zero by the centroid, and rotations approach the compact stabiliser $H$ in $SO(d)$. Near $H$ write a rotation as $\exp(\omega)R$ with $\omega\in W$ small and $R\in H$. This follows by the inverse function theorem for $(\omega,\eta)\mapsto\exp(\omega)\exp(\eta)$ on $W\times\mathfrak h$ at zero, after right multiplication by a nearby symmetry. Here $H$ is a closed matrix subgroup with Lie algebra $\mathfrak h$.
+
+Write a copy as $v/n+(1-s/n)\exp(\Omega/n)K$. Thus $|y|=o(n)$ and $s\ge0$ for the enclosing copies under consideration. For each fixed observation, enclosure is equivalent to $s\le F_{ni}(y)$, where
+\[
+\begin{aligned}
+F_{ni}(y)&=n\big[1-\rho(\exp(-\Omega/n)(X_{ni}-v/n))\big]\\
+ &=z_{ni}+g_i y+O_i((1+|y|)^2/n).
+\end{aligned}
+\]
+The error bound follows by Taylor expansion, since $z_{ni}$ is bounded for fixed $i$. The finite surrounding set gives $0\le\min_i F_{ni}(y)\le O(1)-c'|y|+O((1+|y|)^2/n)$, forcing $|y|$ bounded. On bounded sets $F_{ni}(y)\ge z_{ni}-C$ uniformly in $i$ by the global Lipschitz estimate. The first observation bounds the minimum above. Thus only finitely many observations matter by depth ordering. The limiting score is
+\[
+F(y)=\min_i(z_i+g_i y).
+\]
+Convergence is uniform on each compact set. The same surrounding set bounds the limiting maximisers, which exist. At a maximum the active slopes contain zero in their convex hull by separation. This requires at least $m+1$ slopes by independence. More than $m+1$ equalities are excluded by absolute continuity of each finite depth vector conditional on the marks. Hence the contacts form a simplex strictly surrounding zero. Moving in any nonzero direction decreases at least one active score, so the maximiser $y_*$ is unique. By compactness all finite optimisers converge to it, with scores tending to $S=F(y_*)$.
+
+For bounded $s,y$, Taylor expansion of the forward map gives
+\[
+\max_{x\in\partial K} n\left[\rho(v/n+(1-s/n)\exp(\Omega/n)x)-1\right]
+=b(y)-s+O(1/n).
+\]
+The left side is nonpositive exactly for a fit, by convexity. Subtracting $z_1$ from every depth preserves $y_*$ and lowers $S$ by $z_1$. The shifted cloud is independent of this exponential first depth. Hence $S=b(y_*)$ is null, giving convergence also for the event that \emph{some} optimum fits. Measurability follows by compactness on samples of positive diameter and finite localisation in the limiting model.
+
+\subsection*{Counting the contacts}
+
+For a candidate tuple with $U$, change its depths to $(s,y)$ by $z_i=s-g_i y$. The absolute Jacobian is the determinant in (1). In the strict fit region $s>b(y)$ all these depths are positive. The tuple wins exactly when no further point lies below the graph $s-g(x)y$. Its void probability is $e^{-ds}$ since $\int g\,d\mu=0$. Poisson insertion for unordered tuples gives the factor $d^{m+1}/(m+1)!$. Equivalently, bound $s$ first, condition on the count in a sufficiently long depth interval and cancel the factorials for choosing the tuple, then increase the bound. Integrating gives
+\[
+\frac{d^{m+1}}{(m+1)!}\int_0^\infty |B|s^m e^{-ds}\,ds=\frac{|B|}{m+1}.
+\]
+This proves (1). In particular, conditional on fitting, the limiting score has gamma law of shape $m+1$ and rate $d$, and $y_*/S$ is independent and uniform on $B$.
+
+\section*{Ellipsoids}
+
+Let $K$ be the image of the unit ball by $D=\operatorname{diag}(a_1,\ldots,a_d)$ with $a_i>0$. Then $x=Du$ for uniform $u$ on the unit sphere by the radial construction, and $\nu/h=D^{-1}u$. Thus
+\[
+g(x)y=u\cdot D^{-1}v+
+\sum_{i<j}(a_j/a_i-a_i/a_j)\Omega_{ij}u_i u_j .
+\]
+The stabiliser algebra consists precisely of rotations within blocks of equal axes, by commuting with $D^2$. Take the remaining coordinates as $W$. Absorb all nonzero coefficients into the coordinates on $Y$. This proves the multiplicity assertion. In two dimensions with unequal axes a further rotation of the planar coordinates and a rescaling give
+\[
+g(\theta)=(\cos\theta,\sin\theta,\cos 2\theta)
+\]
+for uniform $\theta$ on a full period. We compute the two factors in (1) separately.
+
+\subsection*{Why a uniform point in the disk appears}
+
+Write $u_i=(\cos\theta_i,\sin\theta_i)$ and $b_i=\cos2\theta_i$. Put $A=|\det[(1,u_i)]_{i=1}^3|$. Let $U_3$ mean strict enclosure of zero by the first three planar directions, with barycentric weights $\lambda_i$. We first have
+\[
+\mathbb E[|\det[(1,g_i)]_{i=1}^4|\,\mathbf{1}_U]
+=2\,\mathbb E\left[A\mathbf{1}_{U_3}\left|\sum_{i=1}^3\lambda_i b_i\right|\right].
+\tag{2}
+\]
+Here is the projection argument from \href{https://hexagonmath.org/pdf/2612.03104v1\#page=3}{\emph{Smallest enclosing copies}, \S3}, adapted to heights determined by directions. Whenever the four planar directions surround zero, the nonnegative weights summing to one and balancing them form a segment with a strictly positive interior point. Its endpoints each use three directions since antipodes are null. Orient the vector of signed maximal minors of the matrix of columns $(1,u_i)$ towards each endpoint $w$, calling it $d_w$. The two vectors are opposite. The determinant times the indicator on the left, with absolute value on the determinant, is
+\[
+\tfrac12\sum_w (d_w\cdot b)\operatorname{sgn}(w\cdot b).
+\]
+Indeed $|d_w\cdot b|$ is the determinant magnitude, and the endpoint heights have opposite signs exactly on enclosure, apart from null ties. They are nonzero almost surely by linear independence of triples of slopes. If the first three surround zero, their endpoint occurs for any fourth direction. Its fourth minor is $-A$. The first three minors average to $A\lambda_i$ over the last direction, by the zero sum and planar balance of the minors and $\mathbb E u_4=0$. Also $\mathbb E b_4=0$. Summing over the four possible omissions proves (2), with empty sum when there is no segment.
+
+Reusing the letter $z$ for a complex coordinate, identify $u_i$ with $z_i=e^{i\theta_i}$ for the next calculation. Put $Z=z_1+z_2+z_3$ and $D_0=z_1z_2z_3$. The cubic with these three roots gives
+\[
+z_i^2=Z z_i-D_0\overline Z+D_0\overline{z_i},
+\qquad \sum_i\lambda_i z_i^2=-D_0\overline Z .
+\]
+Taking real parts after a uniform common rotation replaces $|\sum_i\lambda_i b_i|$ in (2) by $2|Z|/\pi$. Also $U_3$ is precisely $|Z|<1$. For the three cyclic gaps $\alpha,\beta,\gamma$ summing to $2\pi$,
+\[
+1-|Z|^2=8\cos(\alpha/2)\cos(\beta/2)\cos(\gamma/2),
+\]
+positive exactly when all gaps are less than $\pi$.
+
+For rotation-invariant integrands we can take two independent uniform angles and put $\theta_3=-\theta_1-\theta_2$ modulo $2\pi$. Indeed adding an independent uniform common angle gives Haar measure on the three-torus, since this integer linear map has determinant three and is surjective. Now $D_0=1$. The map $(\theta_1,\theta_2)\mapsto Z$ has absolute Jacobian $A$ by differentiating the two columns $i(z_1-z_3),i(z_2-z_3)$.
+
+Every point in the open unit disk has exactly six preimages. On its preimage $A>0$, since a repeated direction would give $|Z|\ge1$. Thus the number of preimages is locally constant by the inverse function theorem and compactness of the torus. At zero the six orderings of the cube roots of unity give all solutions, by the cubic above. This proves the assertion on the connected disk. Consequently
+\[
+\mathbb E[A\mathbf{1}_{U_3}|Z|]=\frac6{(2\pi)^2}\int_{|z|<1}|z|\,d^2z=\frac1\pi .
+\]
+Equation (2) now gives $4/\pi^2$, so (1) reads $p(E)=|B|/\pi^2$.
+
+\clearpage\subsection*{The volume}
+
+Slice $B$ at its third coordinate $c$. Its area is even in $c$ by a quarter turn. Opposite directions imply $|c|\le1$. For $0\le c<1$ the slice consists of the points $(x,y)$ satisfying
+\[
+x\cos\theta+y\sin\theta\le h(\theta)=1-c\cos2\theta
+\]
+for every $\theta$. By reflection it suffices to describe its first quadrant. With $u=(\cos\theta,\sin\theta)$ and $u'=(-\sin\theta,\cos\theta)$ the boundary arc is
+\[
+r=h u+h'u'
+=\big(\cos\theta(1-3c+2c\cos^2\theta),\
+       \sin\theta(1+3c-2c\sin^2\theta)\big),
+\]
+for $0\le\theta\le\pi/2$ with $c\le1/(2-\cos2\theta)$. To check this, the indicated interval runs from the horizontal intercept to the first zero of the horizontal coordinate. Its derivative is $(1+3c\cos2\theta)u'$, a nonnegative multiple of $u'$ on this interval. Thus for any normal of angle $\alpha$ on the interval, the scalar product is maximised at $\theta=\alpha$. For later first-quadrant normals it is maximised at the top endpoint. This endpoint satisfies every such inequality because $h(\alpha)/\sin\alpha$ is minimised there, its derivative being $-r_x(\alpha)/\sin^2\alpha$. Reflection handles other quadrants. The arc is feasible, touches a constraint everywhere and spans all horizontal coordinates of the quadrant. This proves the description, including the truncation when $c>1/3$.
+
+Integrate $\det(r,r')/2$ along the arc, then use the four quadrants and both signs of $c$. With $t=\tan\theta$,
+\[
+\begin{aligned}
+|B|
+ &=4\int_0^{\pi/2}\int_0^{1/(2-\cos2\theta)}
+       (1-c\cos2\theta)(1+3c\cos2\theta)\,dc\,d\theta\\
+ &=4\int_0^\infty \frac{1+10t^2+5t^4}{(1+3t^2)^3}\,dt
+ =\frac{2\pi}{\sqrt3}.
+\end{aligned}
+\]
+For the last integral put $\sqrt3\,t=\tan r$. The three integrals of $\cos^4r,\cos^2r\sin^2r,\sin^4r$ on the quadrant are respectively $3\pi/16,\pi/16,3\pi/16$. Theorem 1 follows.
+
+For the circle the rotation coordinate disappears. Formula (1) with $m=2$ gives $\pi\mathbb E[A\mathbf{1}_{U_3}]/3=1/2$ by integrating the same six-sheeted map without the radius factor. The corresponding finite-sample formula is due to \href{https://math.stackexchange.com/a/4802849}{abacaba}, with the angular integration in \href{https://hexagonmath.org/pdf/2612.03104v1\#page=8}{\emph{Smallest enclosing copies}, \S6}.
+\clearpage
+\section*{Nearly circular ellipses can beat the disk}
+
+Set $E_\epsilon=\operatorname{diag}(e^\epsilon,e^{-\epsilon})D$, with $D$ the unit disk and $\epsilon\ge0$. Here is a consequence of the fixed-ellipse calculation.
+
+\textbf{Theorem 3.} There is a continuous function $R$ on $[0,\infty]$ such that as $n\to\infty$, $\epsilon\to0$,
+\[
+P_n(E_\epsilon)=R(n\epsilon)+o(1),\qquad
+R(b)=\tfrac12+\tfrac23 b+o(b)\quad(b\downarrow0),\qquad
+R(\infty)=\frac2{\pi\sqrt3}.
+\]
+In particular $R$ exceeds $1/2$ for sufficiently small positive $b$ and reaches its maximum at a finite positive argument. This concerns similarity copies, so the enclosing ellipse has the same axis ratio as the original. The axis ratio here is $e^{2\epsilon}$.
+
+\section*{The experiment}
+
+Write $u(\theta)=(\cos\theta,\sin\theta)$ and $U(\theta)=u(2\theta)$. Take rate-two Poisson arrivals $z_i$ on the positive half-line with independent uniform angular marks $\theta_i$. Use the same score and cost for all $b$,
+\[
+F(v,w)=\min_i(z_i+v\cdot u(\theta_i)+w\cdot U(\theta_i)),\qquad
+B(v,w)=\max_\theta(v\cdot u(\theta)+w\cdot U(\theta)).
+\]
+Here $v\in\mathbb R^2$ and $w$ ranges over
+\[
+C_b=\{b(u(2\alpha)-(1,0)):\alpha\in\mathbb R\}
+\quad\text{or}\quad C_\infty=\{(0,t):t\in\mathbb R\}.
+\]
+Define $R(b)$ as the probability that the maximum score is at least the cost there. The two extreme experiments are precisely the disk and noncircular ellipse in Theorem 2, with a change of coordinates on the rotation line.
+
+The slopes $(u,U)$ have zero mean and no nonzero linear combination vanishes identically, by orthogonality of the first two harmonics. A finite initial set therefore bounds the score above by $M-c(|v|+|w|)$ almost surely for finite $M$ and $c>0$, as in the proof of Theorem 2. All maxima exist and depend on a common finite initial segment, since zero is feasible and deeper arrivals are slack throughout that bounded set.
+
+\subsection*{Uniqueness on the circle}
+
+Fix finite $b$. At each $w$ the optimal translation is unique by strict planar enclosure, since almost surely no pair of directions is antipodal. To compare different $w$, consider first any finite segment with planar directions surrounding zero. The maximum score is locally Lipschitz in all depths and angles. Indeed the surrounding condition persists locally with positive margin, so translations are locally bounded, and $C_b$ is compact. At a differentiability point write $p_i,r_i$ for the derivatives with respect to depth and angle, respectively. Monotonicity, common depth shifts and translation of the optimiser give
+\[
+p_i\ge0,\qquad \sum p_i=1,\qquad \sum p_i u(\theta_i)=0.
+\]
+At least three $p_i$ are positive. An index with $p_i>0$ is active at \textbf{every} winner. Otherwise one could lower its depth slightly without affecting the winning score. At any winner $(v,w)$, varying $\theta_i$ while compensating its depth to keep its score unchanged gives
+\[
+r_i=p_i(v\cdot u'(\theta_i)+w\cdot U'(\theta_i)).
+\]
+This uses the value differentiation argument of \href{https://hexagonmath.org/pdf/2612.03154v1}{\emph{When does a regular polygon behave like a disk?}, \S4}. For two winners the difference polynomial $\Delta v\cdot u+\Delta w\cdot U$ thus has at least three distinct double zeros. Multiplication by $e^{2i\theta}$ gives an ordinary polynomial in $e^{i\theta}$ of degree at most four. It must vanish identically, proving uniqueness. Rademacher's theorem and absolute continuity apply before localisation to all deterministic segment lengths. At infinity uniqueness follows from Theorem 2.
+
+On bounded sets every converging sequence $w_j\in C_{b_j}$ has limit in $C_b$ when $b_j\to b$, and every point of $C_b$ can be approximated in this way. At infinity use $|w|^2=-2b_j w_1$ and choose the branch near zero at fixed second coordinate. Compactness and uniqueness imply convergence of the maxima and winning parameters almost surely at each target $b$. The independent first depth shift excludes equality in the cost test, proving continuity.
+
+\section*{From actual ellipses to the experiment}
+
+Put $D_\epsilon=\operatorname{diag}(e^\epsilon,e^{-\epsilon})$ and transform the sample by $D_\epsilon^{-1}$ into the unit disk. In these coordinates the candidate body is
+\[
+v/n+(1-s/n)M D,\qquad M=D_\epsilon^{-1}R_\alpha D_\epsilon R_{-\alpha}
+\]
+where $R_\alpha$ is rotation through $\alpha$. Take $b_n=n\epsilon$, $w=b_n(u(2\alpha)-(1,0))$. For $w=(w_1,w_2)$ let $T(w)$ be the symmetric matrix with rows $(w_1,w_2),(w_2,-w_1)$. Uniformly in the angle,
+\[
+M=I+T(w)/n+O(\epsilon |w|/n),\qquad
+M^{-1}=I-T(w)/n+O(\epsilon |w|/n).
+\]
+Indeed $D_\epsilon=\cosh(\epsilon)I+\sinh(\epsilon)T((1,0))$. Subtract $D_\epsilon$ from its rotated conjugate before multiplying by $D_\epsilon^{-1}$. This gives the first estimate, including at small angles. The second follows by inversion since $|w|/n\le2\epsilon$.
+
+Use the coupling of Theorem 2 for the unit disk. Every enclosing copy with scale at most one has $|v|=o(n)$ and $s=o(n)$ by the same compactness and density argument, since $M\to I$ uniformly. Write $l=|v|+|w|$. For each fixed ordered sample point the bound on $s$ is
+\[
+n(1-|M^{-1}(X_{ni}-v/n)|)
+=z_{ni}+v\cdot u(\theta_i)+w\cdot U(\theta_i)
+  +O_i(\epsilon l+(1+l)^2/n).
+\]
+Here $u(\theta)\cdot T(w)u(\theta)=w\cdot U(\theta)$. The finite surrounding set now forces $l$ bounded, since $l=o(n)$ and $s\ge0$. Later observations have scores at least $z_{ni}-O(1)$ on this set. Testing the forward map on every unit direction gives the containment test $B(v,w)-s+o(1)\le0$ uniformly for bounded parameters. Consequently, whenever $b_n$ converges, the argument above using the moving circles applies also to all finite-sample optima. Every fixed limiting competitor is approximated by trial parameters, using signed scores if needed. This proves convergence of the fit probabilities. Compactness of $[0,\infty]$ gives the asserted additive approximation without assuming $b_n$ converges.
+
+\section*{The initial gain}
+
+Write $z_1$ for the earliest arrival and subtract it from all depths. Use $\widetilde S_b$ for the new maximum and $(v_b,w_b)$ for the winner. Then
+\[
+D_b=B(v_b,w_b)-\widetilde S_b\ge0,\qquad R(b)=\mathbb E e^{-2D_b}.
+\]
+Indeed the first point bounds the score by the cost. Denote the disk's three contacts by $i\in I$ and their planar balancing weights by $\lambda_i$. Put $C=\sum_{i\in I}\lambda_i U(\theta_i)$. Almost surely $C\ne0$ by the harmonic identity in the ellipse proof, since an equilateral contact triple is null. On every such realisation, for all small $b$, these three contacts solve the translation problem simultaneously for all $w\in C_b$. The three equations are nonsingular, and the remaining finitely many relevant observations have strict slack at zero. The best score at fixed $w$ is exactly $\widetilde S_0+C\cdot w$. Thus
+\[
+w_b=bq,\qquad q=C/|C|-(1,0),\qquad
+v_b=v_0+bV,\qquad \widetilde S_b=\widetilde S_0+b(|C|-C_1),
+\]
+where $V$ depends only on the three angles. Almost surely $v_0\ne0$, by the absolutely continuous depths for each candidate triple before subtracting the first depth. Write $u(\phi)=v_0/|v_0|$. Since this is the unique cost-maximising direction at zero, the right derivative is
+\[
+D'_0=u(\phi)\cdot V+U(\phi)\cdot q-|C|+C_1.
+\]
+For example, evaluate the perturbed maximum at the old direction and at a new winning direction, which tends to the old one, to sandwich its difference quotient.
+
+To justify averaging, the score gain lies in $[0,2b]$. The translation displacement is bounded by $bZ$ for integrable $Z$ uniformly for $b\le1$. Here are details. Take the first shifted positive arrival in each of eight equal arcs and let $T$ be one plus the largest such depth. It has an exponential tail. For offsets bounded by two, the planar objective is at most $T+2-|v|/\sqrt2$ and at zero is at least $-2$. Hence all planar optima have $|v|\le8T$ and shifted depths above $24T$ are irrelevant by comparison with the first point. Interpolate linearly from zero offsets to $w_b\cdot U(\theta_i)$. Each surrounding triple is feasible on an interval of interpolation parameters by linear inequalities. These intervals cover $[0,1]$, and centres agree on overlaps by uniqueness. On each interval the centre moves with speed at most $16b/A$ by Cramer's rule, where $A$ is the absolute planar area determinant of that triple. Thus take $Z$ to be the sum of $16/A$ over surrounding triples up to depth $24T$.
+
+For three independent directions the probability of enclosure with $A<r$ is $O(r^2)$ as $r\downarrow0$. The three gaps below $\pi$ have sines summing to $A$, so two are within $O(r)$ of $\pi$ and one within $O(r)$ of zero. Hence the reciprocal with enclosure indicator is integrable. For the random cutoff insert the chosen positive points under the Poisson integral, removing them when determining $T$, which can only increase it. This bounds the expected sum by the independent angular moment times a constant times $\mathbb E(T^3+T^2)$, allowing one point at depth zero. This is the insertion argument of \href{https://hexagonmath.org/pdf/2612.03154v1}{\S7 of the transition paper}. Since $B$ is Lipschitz in the sum norm, dominated convergence applies.
+
+The weight $e^{-2D_0}$ is exactly the conditional probability of a disk fit given the shifted data, which determine $D'_0$. Thus $R'(0+)=-2R(0)\mathbb E[D'_0\mid\text{disk fit}]$. In the disk contact calculation of Theorem 2 the angle $\phi$ is uniform independently of the contacts on a fit, and the angles of the contacts have joint law weighted by $A\mathbf{1}_{U_3}$. The first two terms of $D'_0$ therefore average to zero. Rotation symmetry gives mean zero for $C_1$. Finally $|C|$ has the radius law of a uniform point in the disk by the six-preimage calculation, with mean $2/3$. Since $R(0)=1/2$ this proves the claimed derivative.
+
+\clearpage\section*{A polygon consequence}
+
+The same limit holds if the original body and the allowed template are both $D_\epsilon K_q$, where $K_q$ is a regular $q$-gon inscribed in the unit disk and $n=o(q^2)$. In particular there are sequences of convex polygons converging to the disk with a limiting fit probability \textbf{strictly above one half}.
+
+Indeed, in disk coordinates one can condition the disk sample to lie in $K_q$ at a cost of at most $1-\cos^{2n}(\pi/q)=o(1)$ in probability. The unscaled, untranslated template in these coordinates is $M R_\alpha K_q$, between $\cos(\pi/q)MD$ and $MD$. On the original disk sample, compare the two templates at any fixed pose. The required covering scales differ by at most the factor $\sec(\pi/q)=1+O(q^{-2})$ by the concentric disk inclusions. Thus the optimal scores differ by $O(n/q^2)=o(1)$ and any winning polygon pose is a near-maximiser for the ellipse. The preceding localisation also holds for scores bounded below by $-1$ (the surrounding-set inequality only changes by one), so these poses have the same limiting parameters. For containment, on this bounded set of parameters, replacing either disk by $K_q$ changes the maximum gauge of the transformed body in the original one by $O(q^{-2})$, by the same inclusions and bounded operator norms. The scaled error again tends to zero. The limiting equality event is null as before.
+
+This does not contradict the disk comparison in \href{https://hexagonmath.org/pdf/2612.03104v1\#page=8}{\emph{Smallest enclosing copies}, Theorem 7}. At a fixed small $b>0$, the change of axis ratio is of order $1/n$ even when the polygonal approximation is much finer.
+
+\par\medskip
+{\small\color{slate}\textit{Provenance.} This supplement is AI-generated.
+OpenAI Codex developed the arguments and performed the checks.
+The byline records contributor credit. The probability proofs are written
+arguments. The repository documents the scope of the separate Lean checks.
+There has been no external peer review.\par}
+\end{document}
