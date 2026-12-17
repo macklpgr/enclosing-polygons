@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint. The text is primarily AI-generated. Names in the author fields indicate contributor credit only."
+title: "Verification files for Smallest enclosing copies of triangles and regular polygons"
+authors:
+  - family-names: "Grenfell"
+    given-names: "Mack"
+    orcid: "https://orcid.org/0009-0009-6690-5121"
+version: "v1"
+date-released: "2026-12-16"
+commit: "b086cf0e4fe45cef9904d4da28f7c3ab64599c20"
+url: "https://github.com/macklpgr/enclosing-polygons/releases/tag/v1"
+preferred-citation:
+  type: generic
+  title: "Smallest enclosing copies of triangles and regular polygons"
+  authors:
+    - family-names: "Grenfell"
+      given-names: "Mack"
+      orcid: "https://orcid.org/0009-0009-6690-5121"
+  year: 2026
+  date-published: "2026-12-17"
+  version: "v1"
+  url: "https://hexagonmath.org/2612.03104v1"
+  notes: "Preprint, hexagon:2612.03104v1. The text is primarily AI-generated. Names in the author fields indicate contributor credit only."

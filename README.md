@@ -1,6 +1,6 @@
 # Smallest enclosing copies of triangles and regular polygons
 
-[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Check output](checks/expected.txt)
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Check output](checks/expected.txt) · [Citation](#citation)
 
 Draw n independent uniform points in a convex polygon K. A smallest similar copy covering them may turn slightly and stick out. Let Pₙ(K) be the probability that some minimiser fits inside K and p(K) its limit as n grows.
 
@@ -33,4 +33,16 @@ The proofs start from the cited results. The numerical and symbolic checks suppl
 
 ## Status
 
-This is a primarily AI-generated preprint prepared for Mack Grenfell. AI systems contributed to mathematical derivation, writing, code, and checking. The author reports human checks of earlier work. The added arguments, including the joint limit, have received AI checks only. This paper has not been peer reviewed. No priority claim is made.
+This is a primarily AI-generated preprint prepared for Mack Grenfell. AI systems contributed to mathematical derivation, writing, code, and checking. Mack Grenfell reports human checks of earlier work. The added arguments, including the joint limit, have received AI checks only. This paper has not been peer reviewed. No priority claim is made.
+
+## Citation
+
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *Smallest enclosing copies of triangles and regular polygons*. Preprint, 2026. [hexagon:2612.03104v1](https://hexagonmath.org/2612.03104v1).
+
+The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
+
+[GitHub v1](https://github.com/macklpgr/enclosing-polygons/releases/tag/v1) · [Source and checks at `b086cf0e4fe4`](https://github.com/macklpgr/enclosing-polygons/tree/b086cf0e4fe45cef9904d4da28f7c3ab64599c20) · [Original release PDF](https://github.com/macklpgr/enclosing-polygons/releases/download/v1/enclosing-polygons.pdf)
+
+SHA-256 of the release PDF
+
+`d09e47f1cec220836435ec050909eadb69ee978af7ddc523f0d112f5faed9b6d`
